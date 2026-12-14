@@ -26,3 +26,5 @@ pages = data.get("query", {}).get("pages", {})
 for page_id, page in pages.items():
     print(f"Title: {page['title']}")
     print(f"Sample: {page.get('extract', '')[:250]}...\n")
+
+    

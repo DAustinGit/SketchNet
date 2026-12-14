@@ -1,7 +1,7 @@
   
 import pandas as pd
 import cupy as cp
-from Layers import *
+from sketchnet.Sketchnet.Layers import *
 import re
 def Dump(model, analytics=None, filepath="model.npz"):
     try:

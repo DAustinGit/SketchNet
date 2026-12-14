@@ -1,5 +1,5 @@
 import cupy as cp
-
+import math
 def biases_init(shape:tuple, init_type:str, val:int=0):
     rng = cp.random.default_rng()
     if init_type == "Fill":
@@ -14,9 +14,9 @@ def weights_init(shape:tuple, init_type:str, val:int=0):
     rng = cp.random.default_rng()
     n,m=shape[-2:]
     if init_type == "He":
-       return rng.standard_normal(size=shape, dtype=cp.float32) * cp.sqrt(2.0 / m)
+       return rng.standard_normal(size=shape, dtype=cp.float32) * math.sqrt(2.0 / n)
     elif init_type == "Xavier":
-       return rng.standard_normal(size=shape, dtype=cp.float32) * cp.sqrt(2.0 / (m+n))
+       return rng.standard_normal(size=shape, dtype=cp.float32) * math.sqrt(2.0 / (m+n))
     else:
         raise Exception ("weights init must be He or Xavier")
     

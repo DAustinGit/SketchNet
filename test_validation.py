@@ -42,7 +42,7 @@ def apply_scale(array, mean, std):
 target_cols = [
     "NumRotatableBonds",
     "MolWt", "MolLogP", "MolMR", "HeavyAtomCount", "NumHeteroatoms", "NumValenceElectrons",
-    "NumAromaticRings", "NumAliphaticRings", "RingCount", "H_Bond_density", "polarity_ratio"
+    "NumAromaticRings", "NumAliphaticRings", "RingCount", "H_Bond_density", "polarity_ratio", "BertzCT"
 ]
 
 X_train_numeric = X_train[target_cols].to_numpy()
@@ -57,13 +57,10 @@ Y_test_scaled= apply_scale(Y_test, Y_mean, Y_std)
 
 
 model = Models.sequential(input_features=4, output_features=1)
-
-
-model.add(Dense((13,120), activation=relu, optemiser=Adam, regularisation=L2(lam=1e-4)))
+model.add(Dense((14,60), activation=relu, optemiser=Adam, regularisation=L2(lam=1e-3)))
+model.add(Dense((60,60), activation=relu, optemiser=Adam, regularisation=L2(lam=1e-3)))
 model.add(Dropout(dropout=0.1))
-model.add(Dense((120,30), activation=relu, optemiser=Adam, regularisation=L2(lam=1e-4)))
-model.add(Dropout(dropout=0.1))
-model.add(Dense((30,1), activation=linear, optemiser=Adam))
+model.add(Dense((60,1), activation=linear, optemiser=Adam))
 
 data_path = "curated-solubility-dataset"
 model.compile_model(loss_function=mean_squared)
